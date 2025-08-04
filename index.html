@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio - Oscar David Aguilera Paz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0a1a2f;
+      color: #ffffff;
+    }
+
+    header {
+      background: url('img/logo.png') no-repeat center center;
+      background-size: cover;
+      padding: 120px 20px 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(10, 26, 47, 0.85);
+      z-index: 0;
+    }
+
+    header .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    header img.logo {
+      width: 100px;
+      margin-bottom: 15px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 10px 0 5px;
+      color: #a78bfa;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin: 5px 0;
+      color: #d0caff;
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h2 {
+      color: #a78bfa;
+      font-size: 2em;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #a78bfa;
+      display: inline-block;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project {
+      background-color: #1b2d4a;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .project img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 15px;
+    }
+
+    .project h3 {
+      margin-top: 0;
+      color: #bda6ff;
+      font-size: 1.3em;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #152a47;
+      color: white;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="content">
+      <h1>Portafolio</h1>
+      <p><strong>Nombre:</strong> Oscar David Aguilera Paz</p>
+      <p><strong>Institución:</strong> Instituto Departamental de Oriente</p>
+      <p><strong>Docente:</strong> Evelyn Espinoza</p>
+      <p><strong>Grupo:</strong> 12 de Informática "1"</p>
+      <p><strong>Materia:</strong> Gestión Empresarial</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Trabajos en Photoshop</h2>
+      <div class="projects">
+        <div class="project">
+          <img src="img/trabajo 1.jpg" alt="Tarjeta de presentación" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 1</h3>
+          </div>
+        </div>
+        <div class="project">
+          <img src="img/trabajo 2.jpg" alt="Centro de Relajación" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 2</h3>
+          </div>
+        </div>
+        <div class="project">
+          <img src="img/trabajo 3.jpg" alt="Ara Macao" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 3</h3>
+          </div>
+        </div>
+        <div class="project">
+          <img src="img/trabajo 4.jpg" alt="Cristo del Picacho" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 4</h3>
+          </div>
+        </div>
+        <div class="project">
+          <img src="img/trabajo 5.jpg" alt="Banner Danlí" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 5</h3>
+          </div>
+        </div>
+        <div class="project">
+          <img src="img/trabajo 6.jpg" alt="Efecto de rejuvenecer" onclick="abrirLightbox(this)">
+          <div class="project-content">
+            <h3>Trabajo 6</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Oscar David Aguilera Paz
+  </footer>
+
+  <div id="lightbox" class="lightbox" onclick="cerrarLightbox()">
+    <img id="lightbox-img" src="" alt="Imagen ampliada" />
+  </div>
+
+  <script>
+    function abrirLightbox(imgElement) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = imgElement.src;
+      lightbox.style.display = 'flex';
+    }
+
+    function cerrarLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') cerrarLightbox();
+    });
+  </script>
+</body>
+</html>
